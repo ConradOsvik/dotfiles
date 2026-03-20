@@ -1,0 +1,74 @@
+[alias]
+    pr      = pull --rebase
+    st      = status --short
+    ll      = log --oneline
+    cm      = commit -m
+    sw      = switch
+    co      = checkout
+
+    br      = branch --sort=-committerdate
+    gone    = ! git fetch -p && git branch -vv | grep ': gone]' | awk '{print $1}' | xargs git branch -D
+
+    d       = diff
+    ds      = diff --staged
+
+    lg      = log --oneline --graph --decorate --all
+    last    = log -1 HEAD --stat
+
+    undo    = reset HEAD~1 --mixed
+    amend   = commit --amend --no-edit
+    fixup   = commit --fixup
+
+    save    = stash push -m
+    pop     = stash pop
+
+    aliases = config --get-regexp alias
+    whoami  = config user.email
+
+[user]
+    name       = Conrad Osvik
+    email      = conrad.tinius.osvik@gmail.com
+    signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF70eRMVnjkiXa9UHRWiJ4+VMFpuACuq4ceRZFla8LTA
+
+[core]
+    autocrlf = input
+    editor   = nvim
+
+[push]
+    autoSetupRemote = true
+
+[pull]
+    rebase = false
+
+[init]
+    defaultBranch = main
+
+[gpg]
+    format = ssh
+
+[gpg "ssh"]
+    program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+
+[commit]
+    gpgsign = true
+
+[diff]
+    algorithm  = histogram
+    colorMoved = default
+
+[merge]
+    conflictstyle = zdiff3
+
+[rebase]
+    autosquash = true
+    autostash  = true
+
+[fetch]
+    prune     = true
+    pruneTags = true
+
+[branch]
+    sort = -committerdate
+
+[rerere]
+    enabled = true
